@@ -48,7 +48,8 @@ h1 span{display:block;color:#999;font-weight:400;letter-spacing:.22em;font-size:
 .section-note{color:#858585;font-size:.76rem}
 .event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .event-card{position:relative;min-width:0;overflow:hidden;border:1px solid #303030;background:linear-gradient(145deg,#181818,#0d0d0d 72%);border-radius:8px;display:flex;flex-direction:column;box-shadow:0 14px 42px rgba(0,0,0,.22);animation:enter .75s both;transition:transform .35s,border-color .35s,box-shadow .35s}
-.event-card:nth-child(2){animation-delay:.12s}.event-card:nth-child(3){animation-delay:.24s}
+.event-card:nth-child(2){animation-delay:.12s}
+.event-card:nth-child(3){animation-delay:.24s}
 .event-card:hover{transform:translateY(-6px);border-color:#777;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .poster-link{position:relative;display:block;padding:15px;background:linear-gradient(180deg,#050505,#121212);border-bottom:1px solid #303030;overflow:hidden}
 .poster-link:after{content:"";position:absolute;inset:15px;border:1px solid rgba(255,255,255,.1);pointer-events:none;transition:border-color .3s}
@@ -80,16 +81,27 @@ h1 span{display:block;color:#999;font-weight:400;letter-spacing:.22em;font-size:
 @keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:850px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.event-card:last-child{grid-column:1/-1;max-width:calc(50% - 11px);width:100%;justify-self:center}}
 @media(max-width:600px){
- .nav{min-height:68px}.nav-right{gap:12px}.navlinks{gap:15px;font-size:.72rem}.nav-contact{display:none}
- .masthead{padding:68px 0 40px}h1{font-size:clamp(2.5rem,13vw,4rem)}.masthead p{font-size:.9rem;max-width:340px}
- .events-section{padding-top:39px}.section-top{align-items:flex-start;flex-direction:column;gap:7px;margin-bottom:19px}.section-note{font-size:.7rem}
- .event-grid{grid-template-columns:1fr;gap:17px}
- .event-card:last-child{grid-column:auto;max-width:none}
- .poster-link{padding:12px}.poster-link:after{inset:12px}
- .poster-link img{width:min(100%,390px);margin:auto;max-height:570px}
- .event-info{padding:18px}.event-info h3{font-size:1.35rem}.event-location{min-height:0}
- .bottom-note{align-items:flex-start;flex-direction:column;gap:8px;margin-top:23px}
- .social-links{gap:8px}.social-links a{font-size:.62rem;padding:0 10px}
+.nav{min-height:68px}
+.nav-right{gap:12px}
+.navlinks{gap:15px;font-size:.72rem}
+.nav-contact{display:none}
+.masthead{padding:68px 0 40px}
+h1{font-size:clamp(2.5rem,13vw,4rem)}
+.masthead p{font-size:.9rem;max-width:340px}
+.events-section{padding-top:39px}
+.section-top{align-items:flex-start;flex-direction:column;gap:7px;margin-bottom:19px}
+.section-note{font-size:.7rem}
+.event-grid{grid-template-columns:1fr;gap:17px}
+.event-card:last-child{grid-column:auto;max-width:none}
+.poster-link{padding:12px}
+.poster-link:after{inset:12px}
+.poster-link img{width:min(100%,390px);margin:auto;max-height:570px}
+.event-info{padding:18px}
+.event-info h3{font-size:1.35rem}
+.event-location{min-height:0}
+.bottom-note{align-items:flex-start;flex-direction:column;gap:8px;margin-top:23px}
+.social-links{gap:8px}
+.social-links a{font-size:.62rem;padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -145,6 +157,17 @@ h1 span{display:block;color:#999;font-weight:400;letter-spacing:.22em;font-size:
 .experience-gallery-link{align-items:flex-start;flex-direction:column}
 .experience-gallery-link a{white-space:normal}
 }
+
+/* Ambiente musical Fonseca: reproductor integrado en la página */
+.music-dock{position:fixed;right:18px;bottom:18px;z-index:80;width:270px;padding:12px;border:1px solid #686868;border-radius:10px;background:rgba(15,15,15,.96);box-shadow:0 10px 35px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+.music-dock .music-heading{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.music-dock .music-mark{width:30px;height:30px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;color:#eee;font-size:15px;flex:0 0 auto}
+.music-dock .music-copy{min-width:0}
+.music-dock .music-copy strong{display:block;color:#eee;font-size:.66rem;letter-spacing:.1em}
+.music-dock .music-copy span{display:block;color:#999;font-size:.61rem}
+.music-dock iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:5px;background:#080808}
+.music-dock .music-hint{margin:8px 1px 0;color:#929292;font-size:.59rem;line-height:1.4}
+@media(max-width:480px){.music-dock{right:10px;bottom:10px;width:min(225px,calc(100vw - 20px));padding:9px}.music-dock .music-heading{margin-bottom:7px}.music-dock .music-mark{width:27px;height:27px}.music-dock .music-copy strong{font-size:.6rem}.music-dock .music-copy span{font-size:.56rem}.music-dock .music-hint{font-size:.55rem;margin-top:6px}}
 </style>
 </head>
 
@@ -237,10 +260,18 @@ h1 span{display:block;color:#999;font-weight:400;letter-spacing:.22em;font-size:
         <p>Somos una marca independiente de entretenimiento y medios digitales nacida en Nicaragua, con una visión que va más allá de las fronteras.</p>
         <p>En Chaparronica compartimos experiencias, contenido, cultura musical, conciertos y momentos que conectan a las personas con el mundo del entretenimiento.</p>
         <p>Nuestra plataforma busca reunir información de eventos, experiencias audiovisuales y contenido digital en un solo espacio, acercando a nuestra comunidad a lo que sucede en Nicaragua y el mundo.</p>
+
         <div class="about-columns">
-          <div><h4>NUESTRA MISIÓN</h4><p>Crear una plataforma digital de entretenimiento que conecte personas, experiencias y contenidos, proyectando el talento y la identidad nicaragüense.</p></div>
-          <div><h4>NUESTRA VISIÓN</h4><p>Convertir a Chaparronica Entertainment en una marca digital reconocida internacionalmente, con presencia, personalidad y una comunidad propia.</p></div>
+          <div>
+           <h4>NUESTRA MISIÓN</h4>
+           <p>Crear una plataforma digital de entretenimiento que conecte personas, experiencias y contenidos, proyectando el talento y la identidad nicaragüense.</p>
+          </div>
+          <div>
+           <h4>NUESTRA VISIÓN</h4>
+           <p>Convertir a Chaparronica Entertainment en una marca digital reconocida internacionalmente, con presencia, personalidad y una comunidad propia.</p>
+          </div>
         </div>
+
         <h4 class="about-essence-title">NUESTRA ESENCIA</h4>
         <ul class="about-essence">
           <li>Entretenimiento</li><li>Música y experiencias</li><li>Cultura digital</li>
@@ -294,7 +325,10 @@ h1 span{display:block;color:#999;font-weight:400;letter-spacing:.22em;font-size:
     </div>
   </section>
 
-  <div class="bottom-note"><span><strong>¿Buscas información sobre localidades y precios?</strong> Escríbenos y te orientamos.</span><a class="contact-link" href="https://wa.me/50576283083">Contactar por WhatsApp +505 7628 3083 ↗</a></div>
+  <div class="bottom-note">
+   <span><strong>¿Buscas información sobre localidades y precios?</strong> Escríbenos y te orientamos.</span>
+   <a class="contact-link" href="https://wa.me/50576283083">Contactar por WhatsApp +505 7628 3083 ↗</a>
+  </div>
  </section>
 </main>
 
@@ -320,14 +354,46 @@ h1 span{display:block;color:#999;font-weight:400;letter-spacing:.22em;font-size:
   const close=document.getElementById('closeAbout');
   const backdrop=document.getElementById('aboutBackdrop');
   if(!modal||!open||!close||!backdrop)return;
-  function show(){modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();}
-  function hide(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';open.focus();}
+  function show(){
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    close.focus();
+  }
+  function hide(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    open.focus();
+  }
   open.addEventListener('click',show);
   close.addEventListener('click',hide);
   backdrop.addEventListener('click',hide);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('is-open'))hide();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('is-open'))hide();
+  });
 })();
 </script>
+
+<!-- REPRODUCTOR INTEGRADO: el visitante puede reproducir y pausar sin salir de Chaparronica -->
+<aside class="music-dock" aria-label="Reproductor musical de Fonseca">
+  <div class="music-heading">
+    <div class="music-mark" aria-hidden="true">♫</div>
+    <div class="music-copy">
+      <strong>AMBIENTE MUSICAL</strong>
+      <span>Fonseca · Te Mando Flores</span>
+    </div>
+  </div>
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/qTLd6u0ZW6c?playsinline=1&rel=0"
+    title="Fonseca - Te Mando Flores (Video Oficial)"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
+  <p class="music-hint">Toca reproducir para escuchar. Puedes pausar cuando quieras y seguir navegando por la página.</p>
+</aside>
 
 </body>
 </html>
